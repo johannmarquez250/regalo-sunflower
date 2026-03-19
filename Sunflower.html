@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Sunflower 🌻</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Degradado de anochecer azulado */
+            --bg-color: radial-gradient(circle at center, #0a192f 0%, #020617 100%);
+            --sun-yellow: #ffca28;
+            --sun-orange: #f57c00;
+            --stem-green: #38660a;
+            --leaf-green: #4d7c0f;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Estrellas parpadeantes */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Contenedor de fotos cayendo */
+        #photo-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .falling-photo {
+            position: absolute;
+            width: 160px;
+            border: 6px solid white;
+            border-bottom: 30px solid white; /* Polaroid style */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-300px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Pantalla Inicial */
+        #intro {
+            position: absolute;
+            z-index: 20;
+            text-align: center;
+            transition: opacity 1s;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: var(--sun-yellow);
+            margin-bottom: 2rem;
+            text-shadow: 0 0 20px rgba(255, 202, 40, 0.6);
+        }
+
+        button {
+            padding: 18px 50px;
+            font-size: 1.4rem;
+            background-color: var(--sun-yellow);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 0 30px var(--sun-yellow);
+            transition: 0.3s;
+        }
+
+        button:hover { transform: scale(1.1); background-color: #fff; }
+
+        /* Escena del Girasol */
+        #flower-scene {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .flower-container {
+            position: relative;
+            height: 400px;
+            width: 300px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .stem {
+            width: 14px;
+            height: 0;
+            background: linear-gradient(to bottom, var(--leaf-green), var(--stem-green));
+            position: absolute;
+            bottom: 0;
+            border-radius: 10px;
+            animation: growStem 3s forwards ease-in-out;
+        }
+
+        .head {
+            position: absolute;
+            top: 10px;
+            width: 250px;
+            height: 250px;
+            opacity: 0;
+            transform: scale(0);
+            animation: bloom 2s 2.5s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .center {
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle, #3e2723 0%, #1b0d0a 100%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            box-shadow: inset 0 0 20px #000;
+        }
+
+        .petal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 55px;
+            height: 125px;
+            background: linear-gradient(to top, var(--sun-orange), var(--sun-yellow));
+            border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+            transform-origin: center 0px;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.4));
+        }
+
+        #message {
+            margin-top: 40px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--sun-yellow);
+            opacity: 0;
+            text-align: center;
+            text-shadow: 2px 4px 15px rgba(0,0,0,0.8);
+            padding: 0 20px;
+        }
+
+        .show-message { animation: fadeInText 2s 4.5s forwards; }
+
+        @keyframes growStem { from { height: 0; } to { height: 300px; } }
+        @keyframes bloom { from { opacity: 0; transform: scale(0) rotate(-30deg); } to { opacity: 1; transform: scale(1) rotate(0deg); } }
+        @keyframes fadeInText { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    </style>
+</head>
+<body>
+
+    <div id="star-field"></div>
+
+    <div id="intro">
+        <h1>Do you like sunflowers? 🌻</h1>
+        <button onclick="startEverything()">Yes, I do!</button>
+    </div>
+
+    <div id="photo-rain"></div>
+
+    <div id="flower-scene">
+        <div class="flower-container">
+            <div class="stem"></div>
+            <div id="sunflower-head" class="head"></div>
+        </div>
+        <div id="message">"Well, you're my sunflower, I love you"</div>
+    </div>
+
+    <audio id="music">
+        <source src="sunflower.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Crear estrellas de fondo
+        function createStars() {
+            const field = document.getElementById('star-field');
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 3 + 'px';
+                star.style.width = size;
+                star.style.height = size;
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+                field.appendChild(star);
+            }
+        }
+        createStars();
+
+        // Generar pétalos del girasol
+        const head = document.getElementById('sunflower-head');
+        for (let i = 0; i < 24; i++) {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.transform = `translate(-50%, 0%) rotate(${i * 15}deg)`;
+            head.appendChild(petal);
+        }
+        const center = document.createElement('div');
+        center.className = 'center';
+        head.appendChild(center);
+
+        // Archivos de imagen
+        const photoFiles = ['foto1.jpg', 'foto2.jpg', 'foto3.jpg'];
+
+        function createPhoto() {
+            const rainContainer = document.getElementById('photo-rain');
+            const img = document.createElement('img');
+            img.src = photoFiles[Math.floor(Math.random() * photoFiles.length)];
+            img.className = 'falling-photo';
+            img.style.left = Math.random() * 85 + 'vw';
+            img.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            rainContainer.appendChild(img);
+            setTimeout(() => img.remove(), 8000);
+        }
+
+        function startEverything() {
+            document.getElementById('intro').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('intro').style.display = 'none';
+                document.getElementById('flower-scene').style.display = 'flex';
+                document.getElementById('message').classList.add('show-message');
+            }, 1000);
+
+            const audio = document.getElementById('music');
+            audio.play().catch(e => console.log("Audio play error:", e));
+            
+            setInterval(createPhoto, 1500);
+        }
+    </script>
+</body>
+</html>
